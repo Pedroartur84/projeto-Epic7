@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ hero.name }} — Epic Seven Data{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-3 text-center mb-4">
+        {% if hero.thumbnail_url %}
+        <img src="{{ hero.thumbnail_url }}" class="img-fluid rounded mb-3" alt="{{ hero.name }}">
+        {% endif %}
+        <h2>{{ hero.name }}</h2>
+        <p>
+            <span class="badge badge-rarity-{{ hero.rarity }}">{{ hero.rarity }}★</span>
+            <span class="badge bg-secondary">{{ hero.attribute }}</span>
+            <span class="badge bg-secondary">{{ hero.role }}</span>
+        </p>
+        <p class="text-secondary">Zodíaco: {{ hero.zodiac|default:"—" }}</p>
+    </div>
+    <div class="col-md-9">
+        <h4>Stats (6★ Fully Awakened)</h4>
+        <div class="row g-3 mb-4">
+            <div class="col-4 col-md-3"><div class="card p-3 text-center"><div class="text-secondary small">ATK</div><strong>{{ hero.atk|default:"-" }}</strong></div></div>
+            <div class="col-4 col-md-3"><div class="card p-3 text-center"><div class="text-secondary small">HP</div><strong>{{ hero.hp|default:"-" }}</strong></div></div>
+            <div class="col-4 col-md-3"><div class="card p-3 text-center"><div class="text-secondary small">DEF</div><strong>{{ hero.defense|default:"-" }}</strong></div></div>
+            <div class="col-4 col-md-3"><div class="card p-3 text-center"><div class="text-secondary small">SPD</div><strong>{{ hero.speed|default:"-" }}</strong></div></div>
+            <div class="col-4 col-md-3"><div class="card p-3 text-center"><div class="text-secondary small">Crit %</div><strong>{{ hero.crit_chance|default:"-" }}</strong></div></div>
+            <div class="col-4 col-md-3"><div class="card p-3 text-center"><div class="text-secondary small">Crit Dmg</div><strong>{{ hero.crit_damage|default:"-" }}</strong></div></div>
+            <div class="col-4 col-md-3"><div class="card p-3 text-center"><div class="text-secondary small">Eff</div><strong>{{ hero.effectiveness|default:"-" }}</strong></div></div>
+            <div class="col-4 col-md-3"><div class="card p-3 text-center"><div class="text-secondary small">Res</div><strong>{{ hero.effect_resistance|default:"-" }}</strong></div></div>
+        </div>
+        <h4>Dados brutos (JSON)</h4>
+        <pre class="p-3 rounded" style="background:#12162a; max-height:400px; overflow:auto; font-size:0.8rem;">{{ hero.raw_data }}</pre>
+        <a href="{% url 'core:hero_list' %}" class="btn btn-outline-secondary mt-3">← Voltar</a>
+    </div>
+</div>
+{% endblock %}
