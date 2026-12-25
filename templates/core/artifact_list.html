@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Artefatos — Epic Seven Data{% endblock %}
+{% block content %}
+<h1 class="mb-4">Artefatos</h1>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-5">
+        <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Buscar por nome...">
+    </div>
+    <div class="col-md-2">
+        <select name="rarity" class="form-select">
+            <option value="">Raridade</option>
+            {% for r in "543" %}
+            <option value="{{ r }}" {% if rarity == r %}selected{% endif %}>{{ r }}★</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select name="role" class="form-select">
+            <option value="">Classe</option>
+            {% for r in roles %}
+            {% if r %}<option value="{{ r }}" {% if role == r %}selected{% endif %}>{{ r }}</option>{% endif %}
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100" type="submit">Filtrar</button>
+    </div>
+</form>
+
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Raridade</th>
+            <th>Classe</th>
+            <th>ATK</th>
+            <th>HP</th>
+            <th>DEF</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in artifacts %}
+        <tr>
+            <td>{{ a.name }}</td>
+            <td><span class="badge badge-rarity-{{ a.rarity }}">{{ a.rarity }}★</span></td>
+            <td>{{ a.role }}</td>
+            <td>{{ a.attack }}</td>
+            <td>{{ a.health }}</td>
+            <td>{{ a.defense }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="text-center text-secondary">Nenhum artefato encontrado. Rode <code>python manage.py import_e7_data</code></td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+<p class="text-secondary">{{ artifacts|length }} resultado(s)</p>
+{% endblock %}
